@@ -1,0 +1,105 @@
+# RAG System Configuration for Windows 11
+
+# Ollama Models Configuration
+models:
+  # Text generation model
+  llm:
+    name: "qwen3:0.6b-q4_K_M"
+    base_url: "http://localhost:11434"
+
+  # Embedding model
+  embedding:
+    name: "nomic-embed-text:137m-v1.5-fp16"
+    base_url: "http://localhost:11434"
+    dimension: 768  # nomic-embed-text dimension
+
+# Ollama installation path (for reference)
+ollama:
+  model_path: "C:\\Users\\SAGEWOO\\.ollama"
+
+# PostgreSQL Database Configuration
+database:
+  host: "localhost"
+  port: 5432
+  database: "rag_db"
+  user: "postgres"
+  password: "1234"
+
+  # Table names
+  tables:
+    documents: "course_documents"
+    embeddings: "course_embeddings"
+
+# Data paths
+data:
+  base_path: "DATA"
+  textbooks_path: "DATA/Textbooks"
+  courses_path: "DATA/Courses"
+
+  # Course folders
+  courses:
+    - "2.29 - Numerical Fluid Mechanics"
+    - "16.01 - Unified Engineering I"
+    - "16.02 - Unified Engineering II"
+    - "16.07 - Dynamics"
+    - "16.13 - Aerodynamics of Viscous Fluids"
+    - "16.20 - Structural Mechanics"
+    - "16.50 - Introduction to Propulsion Systems"
+    - "16.100 - Aerodynamics"
+    - "16.121 - Analytical Subsonic Aerodynamics"
+    - "16.333 - Aircraft Stability and Control"
+    - "16.346 - Astrodynamics"
+
+# Document processing settings
+processing:
+  # Chunk settings for embedding
+  chunk_size: 1000
+  chunk_overlap: 200
+
+  # Supported file extensions
+  supported_extensions:
+    - ".txt"
+    - ".pdf"
+    - ".docx"
+    - ".md"
+    - ".html"
+
+  # Image extensions for OCR
+  image_extensions:
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".tiff"
+    - ".bmp"
+
+  # OCR settings
+  ocr:
+    enabled: true
+    tesseract_path: "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"  # Default Windows path
+    language: "eng"
+    dpi: 300
+
+# RAG query settings
+rag:
+  # Number of top chunks to retrieve
+  top_k: 5
+
+  # Similarity threshold (0-1)
+  similarity_threshold: 0.7
+
+  # LLM generation settings
+  generation:
+    temperature: 0.7
+    max_tokens: 1024
+    top_p: 0.9
+
+# Performance settings (optimized for Ryzen 5 3500U, 16GB RAM)
+performance:
+  # Batch size for embedding generation
+  embedding_batch_size: 16
+
+  # Number of CPU threads (leave some for system)
+  num_threads: 3
+
+  # Memory settings
+  max_memory_mb: 8192  # Use ~8GB max for processing
